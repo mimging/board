@@ -30,6 +30,14 @@ spec:
                 secretKeyRef: { name: mysql-secret, key: password }
             - name: TZ
               value: Asia/Seoul
+          startupProbe:
+            httpGet: { path: /api/health, port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 30
+          startupProbe:
+            httpGet: { path: /api/health, port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet: { path: /api/health, port: 8080 }
             initialDelaySeconds: 20
