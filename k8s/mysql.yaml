@@ -68,8 +68,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          image: mysql:8.0
-          command: ["bash", "-c", "ulimit -n 65536 && exec docker-entrypoint.sh mysqld"]
+          image: mariadb:10.11
           ports:
             - containerPort: 3306
           env:
