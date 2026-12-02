@@ -6,7 +6,7 @@ metadata:
   name: board-ingress
   namespace: board
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - http:
         paths:

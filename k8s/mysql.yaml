@@ -22,7 +22,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - myserver02
+                - myserver
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

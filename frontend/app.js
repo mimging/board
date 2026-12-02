@@ -1,5 +1,5 @@
 // 시연 때 이 값을 바꿔 push → CI/CD로 화면 반영 확인
-const APP_VERSION = "v1";
+const APP_VERSION = "v1.0";
 
 // 같은 Ingress 아래에서 서비스되므로 상대경로로 호출 (CORS 불필요)
 const API = "/api/posts";
