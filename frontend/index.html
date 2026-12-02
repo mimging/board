@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>게시판</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    form, .post { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    input, textarea { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 8px; font-size: 14px; }
+    textarea { height: 90px; resize: vertical; }
+    button { padding: 6px 14px; margin-right: 6px; cursor: pointer; }
+    .meta { color: #888; font-size: 12px; margin-bottom: 8px; }
+    .post h3 { margin: 0 0 4px; }
+    .post p { white-space: pre-wrap; }
+    footer { color: #aaa; font-size: 12px; text-align: center; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>게시판</h1>
+  <p class="meta">Frontend(nginx) ↔ Backend(Spring Boot) ↔ MySQL on Kubernetes</p>
+
+  <form id="post-form">
+    <input type="hidden" id="post-id">
+    <input id="title" placeholder="제목" required>
+    <input id="author" placeholder="작성자" required>
+    <textarea id="content" placeholder="내용" required></textarea>
+    <button type="submit" id="submit-btn">작성</button>
+    <button type="button" id="cancel-btn" hidden>취소</button>
+  </form>
+
+  <div id="list"></div>
+
+  <footer>version: <span id="version"></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

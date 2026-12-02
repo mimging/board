@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # k8s에서는 Deployment의 env로 덮어씀
+    url: ${DB_URL:jdbc:mysql://localhost:3306/board}
+    username: ${DB_USERNAME:board}
+    password: ${DB_PASSWORD:board}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false

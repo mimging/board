@@ -1,0 +1,62 @@
+name: board CI
+
+# main 브랜치에 앱 코드가 push되면 실행
+# (k8s/ 만 바뀐 커밋에는 실행되지 않으므로, 아래 태그 갱신 커밋으로 무한 반복되지 않음)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: write   # k8s/*.yaml 태그 갱신 커밋을 push하기 위해 필요
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set image tag (commit SHA 7자리)
+        run: echo "TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/board-backend:${{ env.TAG }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/board-backend:latest
+
+      - name: Build & push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/board-frontend:${{ env.TAG }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/board-frontend:latest
+
+      - name: Update image tags in k8s manifests
+        run: |
+          U=${{ secrets.DOCKERHUB_USERNAME }}
+          sed -i "s|image: .*/board-backend:.*|image: $U/board-backend:$TAG|"   k8s/backend.yaml
+          sed -i "s|image: .*/board-frontend:.*|image: $U/board-frontend:$TAG|" k8s/frontend.yaml
+
+      - name: Commit & push manifests (ArgoCD가 이 변경을 감지해 배포)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add k8s/
+          git commit -m "ci: update image tag to $TAG [skip ci]" || echo "no changes"
+          git push
