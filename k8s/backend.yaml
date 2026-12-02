@@ -34,10 +34,6 @@ spec:
             httpGet: { path: /api/health, port: 8080 }
             periodSeconds: 10
             failureThreshold: 30
-          startupProbe:
-            httpGet: { path: /api/health, port: 8080 }
-            periodSeconds: 10
-            failureThreshold: 30
           readinessProbe:
             httpGet: { path: /api/health, port: 8080 }
             initialDelaySeconds: 20
