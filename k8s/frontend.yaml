@@ -16,7 +16,7 @@ spec:
       containers:
         - name: frontend
           # 이미지 태그는 GitHub Actions가 커밋 SHA로 자동 갱신
-          image: mimging/board-frontend:fcd71ad
+          image: mimging/board-frontend:03622e7
           ports:
             - containerPort: 80
 ---
